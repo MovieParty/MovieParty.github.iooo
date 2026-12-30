@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cinema-bg: #0c0b0b;
+  --color-cinema-surface: #151312;
+  --color-cinema-elevated: #1e1b19;
+  --color-cinema-border: rgba(245, 241, 235, 0.1);
+  --color-cinema-ink: #f5f1eb;
+  --color-cinema-muted: #a39d95;
+  --color-cinema-amber: #e5a93c;
+  --color-cinema-amber-hover: #f0b955;
+}
+
+@layer base {
+  html {
+    background-color: #0c0b0b;
+    color: #f5f1eb;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #0c0b0b;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  /* Accessible crisp focus ring */
+  :focus-visible {
+    outline: 2px solid #e5a93c;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom hairline scrollbars for dark theater chat & drawers */
+.theater-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.theater-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.theater-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 241, 235, 0.14);
+  border-radius: 3px;
+}
+.theater-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 241, 235, 0.25);
+}
+
+/* Smooth GPU-only floating cinema reactions */
+@keyframes floatReaction {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.75);
+  }
+  15% {
+    opacity: 1;
+    transform: translate3d(-4px, -18px, 0) scale(1.08);
+  }
+  55% {
+    opacity: 0.95;
+    transform: translate3d(6px, -96px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-2px, -180px, 0) scale(0.92);
+  }
+}
+
+.animate-float-reaction {
+  animation: floatReaction 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle Ken Burns ambient motion for built-in screening reels */
+@keyframes cinemaPanA {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+}
+
+.animate-cinema-reel {
+  animation: cinemaPanA 26s ease-in-out infinite;
+}
+
+.cinema-reel-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-reaction,
+  .animate-cinema-reel {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

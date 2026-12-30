@@ -1,0 +1,6 @@
+{
+  "name": "MovieParty",
+  "description": "Private peer-to-peer watch parties for couples with synced playback, shared subtitles, custom URLs, magnet links, and text chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
